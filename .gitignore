@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.min.js
+*.min.css
+.DS_Store
+.vscode/
+package-lock.json

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Stack: Olist/VNDA — Liquid + JS + painel VNDA
+
+language: "pt-BR"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_details: false
+  collapse_walkthrough: true
+
+auto_review:
+  enabled: true
+  drafts: false
+
+path_filters:
+  - "!**/node_modules/**"
+  - "!**/dist/**"
+  - "!**/*.min.js"
+  - "!**/*.min.css"
+  - "!assets/img/**"
+  - "!assets/fonts/**"
+  - "!package-lock.json"
+
+path_instructions:
+  - path: "liquids/**"
+    instructions: |
+      Verifique injeção de variáveis não sanitizadas em templates Liquid VNDA.
+      Atenção a objetos que podem ser nil sem fallback e loops sem limite.
+      Ignore preferências de formatação.
+  - path: "assets/**/*.js"
+    instructions: |
+      Verifique: manipulação segura do DOM, ausência de eval(),
+      e variáveis globais desnecessárias que podem conflitar com o tema base.
+  - path: "assets/**/*.css"
+    instructions: |
+      Verifique seletores muito genéricos que podem conflitar com o tema base
+      da VNDA. Prefira classes específicas. Evite !important desnecessário.
+
+ignore_title_keywords:
+  - "WIP"
+  - "DO NOT MERGE"
+  - "wip"
+  - "chore"
+
+base_branches:
+  - "main"
+  - "master"
+  - "develop"
+
+chat:
+  auto_reply: true
